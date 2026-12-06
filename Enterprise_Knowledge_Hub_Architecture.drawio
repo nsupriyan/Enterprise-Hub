@@ -1,0 +1,77 @@
+<mxfile host="app.diagrams.net" agent="ChatGPT">
+  <diagram id="enterprise-knowledge-hub" name="Enterprise Knowledge Hub Architecture">
+    <mxGraphModel dx="1635" dy="1238" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="1654" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=22;fontStyle=1;fontColor=#17365D;" value="ENTERPRISE KNOWLEDGE HUB – RAG-BASED ARCHITECTURE" vertex="1">
+          <mxGeometry height="50" width="800" x="180" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="user" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCEBFA;strokeColor=#4A86C5;fontSize=14;spacing=10;" value="&lt;b&gt;USER&lt;/b&gt;&lt;br&gt;Upload PDF / Ask Questions" vertex="1">
+          <mxGeometry height="65" width="380" x="390" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="frontend" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCEBFA;strokeColor=#4A86C5;fontSize=14;spacing=10;" value="&lt;b&gt;STREAMLIT FRONTEND&lt;/b&gt;&lt;br&gt;app.py&lt;br&gt;User Interface" vertex="1">
+          <mxGeometry height="85" width="380" x="390" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="upload" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E2F0D9;strokeColor=#70AD47;fontSize=13;spacing=8;" value="&lt;b&gt;DOCUMENT INGESTION&lt;/b&gt;&lt;br&gt;PDF Upload&lt;br&gt;PyPDF Text Extraction&lt;br&gt;Text Chunking (LangChain)" vertex="1">
+          <mxGeometry height="120" width="390" x="100" y="365" as="geometry" />
+        </mxCell>
+        <mxCell id="embed" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E2F0D9;strokeColor=#70AD47;fontSize=13;spacing=8;" value="&lt;b&gt;EMBEDDING GENERATION&lt;/b&gt;&lt;br&gt;Hugging Face Embeddings&lt;br&gt;Convert Text Chunks into Vectors" vertex="1">
+          <mxGeometry height="100" width="390" x="100" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="db" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E2F0D9;strokeColor=#70AD47;fontSize=13;spacing=8;" value="&lt;b&gt;VECTOR DATABASE&lt;/b&gt;&lt;br&gt;ChromaDB&lt;br&gt;Store and Retrieve Document Vectors" vertex="1">
+          <mxGeometry height="100" width="390" x="100" y="705" as="geometry" />
+        </mxCell>
+        <mxCell id="query" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=13;spacing=8;" value="&lt;b&gt;QUESTION PROCESSING&lt;/b&gt;&lt;br&gt;User Query&lt;br&gt;Hybrid Search (Vector + Keyword)" vertex="1">
+          <mxGeometry height="100" width="390" x="680" y="365" as="geometry" />
+        </mxCell>
+        <mxCell id="rerank" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=13;spacing=8;" value="&lt;b&gt;RERANKING&lt;/b&gt;&lt;br&gt;Cross-Encoder Model&lt;br&gt;Rank the Most Relevant Chunks" vertex="1">
+          <mxGeometry height="100" width="390" x="680" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="llm" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E4DFEC;strokeColor=#8064A2;fontSize=13;spacing=8;" value="&lt;b&gt;LLM ANSWER GENERATION&lt;/b&gt;&lt;br&gt;Retrieved Context + User Question&lt;br&gt;Generate Grounded Answer" vertex="1">
+          <mxGeometry height="105" width="380" x="390" y="875" as="geometry" />
+        </mxCell>
+        <mxCell id="output" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D9EAD3;strokeColor=#6AA84F;fontSize=14;spacing=10;" value="&lt;b&gt;FINAL OUTPUT&lt;/b&gt;&lt;br&gt;Answer to User&lt;br&gt;Source Document Name + Page Number" vertex="1">
+          <mxGeometry height="90" width="380" x="390" y="1050" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="user" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;" target="frontend">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="frontend" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;" target="upload">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="upload" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;" target="embed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="embed" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="frontend" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;" target="query" value="Ask a question">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="db" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;" target="rerank" value="Search stored chunks">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="query" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;" target="rerank">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="rerank" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;" target="llm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="llm" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;" target="output">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="output" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;" target="frontend">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="930" y="1095" />
+              <mxPoint x="1100" y="1095" />
+              <mxPoint x="1100" y="262" />
+              <mxPoint x="770" y="262" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
